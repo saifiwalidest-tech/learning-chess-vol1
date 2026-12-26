@@ -1,75 +1,69 @@
 window.TIMINGS = {
   "intro": {
-    "dur": 4.2,
+    "dur": 5.47,
     "marks": {},
     "cues": [
       [
-        0.2,
-        3.8,
-        "Chapter 3: Special Moves — capture, en passant, promotion, and castling."
+        0.15,
+        5.37,
+        "Chapter Three: Special Moves — capture, en passant, promotion, and castling."
       ]
-    ],
-    "silent": true
+    ]
   },
   "capture": {
-    "dur": 4.2,
+    "dur": 7.66,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "Capture removes an enemy piece and is marked with \"x\" — like 3. Nf3xe5."
+        0.15,
+        7.56,
+        "A capture removes an enemy piece by moving onto its square, written with an x. Pawns capture diagonally, not straight ahead."
       ]
-    ],
-    "silent": true
+    ]
   },
   "pawncap": {
-    "dur": 4.2,
+    "dur": 7.15,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "Pieces control squares, attack enemy pieces, and protect friendly pieces."
+        0.15,
+        7.05,
+        "Learn three vital ideas: control of reachable squares, attacking an enemy piece, and protecting a friendly piece."
       ]
-    ],
-    "silent": true
+    ]
   },
   "enpassant": {
-    "dur": 5.4,
+    "dur": 7.37,
     "marks": {},
     "cues": [
       [
-        0.3,
-        5.0,
-        "En passant lets a pawn capture an enemy pawn that jumped two squares past its control."
+        0.15,
+        7.27,
+        "En passant lets a pawn capture an enemy pawn that jumped two squares past its controlled square, only on the very next move."
       ]
-    ],
-    "silent": true
+    ]
   },
   "promo": {
-    "dur": 4.2,
+    "dur": 6.14,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "Reach the last rank with a pawn and promote it to a Queen, Rook, Bishop, or Knight!"
+        0.15,
+        6.04,
+        "When a pawn reaches the last rank, it promotes into a queen, rook, bishop, or knight of your choice."
       ]
-    ],
-    "silent": true
+    ]
   },
   "castle": {
-    "dur": 5.0,
+    "dur": 7.99,
     "marks": {},
     "cues": [
       [
-        0.3,
-        4.6,
-        "Castling (0-0 or 0-0-0) moves both king and rook in ONE move to keep the king safe."
+        0.15,
+        7.89,
+        "Castling tucks your king into safety in one move with the rook: kingside castling 0-0, or queenside castling 0-0-0."
       ]
-    ],
-    "silent": true
+    ]
   },
   "q1": {
     "dur": 1.0,

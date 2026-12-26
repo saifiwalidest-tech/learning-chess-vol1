@@ -1,63 +1,58 @@
 window.TIMINGS = {
   "intro": {
-    "dur": 4.2,
+    "dur": 5.42,
     "marks": {},
     "cues": [
       [
-        0.2,
-        3.8,
-        "Chapter 6: Mate by a Queen — the Kiss of Death, opposition, and the cage method."
+        0.15,
+        5.32,
+        "Chapter Six: Mate by a Queen — the Kiss of Death, opposition, and the cage method."
       ]
-    ],
-    "silent": true
+    ]
   },
   "kiss": {
-    "dur": 4.0,
+    "dur": 6.05,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.6,
-        "The Kiss of Death: queen right next to the enemy king on the edge, protected by your king."
+        0.15,
+        5.95,
+        "The Kiss of Death puts your queen right beside the enemy king on the edge, protected by your own king."
       ]
-    ],
-    "silent": true
+    ]
   },
   "opposition": {
-    "dur": 4.2,
+    "dur": 6.48,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "Kings in opposition face each other with one square between, sealing off escape squares."
+        0.15,
+        6.38,
+        "When both kings face each other with one square between them, they are in opposition, sealing off escape squares."
       ]
-    ],
-    "silent": true
+    ]
   },
   "cage": {
-    "dur": 6.0,
+    "dur": 7.51,
     "marks": {},
     "cues": [
       [
-        0.3,
-        5.6,
-        "Shrink the cage patiently! Keep your queen a knight’s jump from the enemy king."
+        0.15,
+        7.41,
+        "Do not give random checks! Shrink the cage patiently step by step until the enemy king reaches the edge."
       ]
-    ],
-    "silent": true
+    ]
   },
   "trap": {
-    "dur": 4.6,
+    "dur": 8.66,
     "marks": {},
     "cues": [
       [
-        0.3,
-        4.2,
-        "Watch out for stalemate on the edge! Stop shrinking the cage and bring your king."
+        0.15,
+        8.56,
+        "Watch out for the top beginner trap: once the enemy king is on the edge, stop shrinking the cage to avoid stalemate, and march your own king closer."
       ]
-    ],
-    "silent": true
+    ]
   },
   "test": {
     "dur": 1.0,

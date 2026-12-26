@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning Chess — Lessons for Beginners (Vol. 1)</title>
-<meta name="description" content="Interactive animated web book based on LearningChess Lessons for Beginners — Workbook for Students Vol. 1 by GM Jozsef Pinter, edited by Shamin de Moraes.">
+<meta name="description" content="Interactive trilingual (AR / FR / EN) narrated web book based on LearningChess Lessons for Beginners — Workbook for Students Vol. 1.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23729269'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='44' fill='%23fffdf8'%3E♞%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="lib/units.css">
 <link rel="stylesheet" href="lib/contents.css">
+<script src="lib/i18n.js"></script>
 <script src="lib/units.js"></script>
 <script src="lib/contents.js"></script>
 <script src="unit-art.js"></script>
@@ -50,6 +51,52 @@ body::before {
 </style>
 </head>
 <body>
+<script>
+const LANG = LC_I18N.getLang();
+LC_I18N.applyDocDir(LANG);
+const COPY = {
+  ar: {
+    title: 'تعلّم الشطرنج',
+    kicker: 'دروس للمبتدئين · كراس التمارين — الجزء الأول',
+    lede: 'كتاب ويب تفاعلي ناطق باللغات العربية والفرنسية والإنجليزية، مبني على دروس LearningChess للمدرب الدولي GM Jozsef Pinter (تحرير Shamin de Moraes) مع رقع شطرنج متحركة وصوت معلق واختبارات.',
+    open: 'افتح الكتاب',
+    back: 'تعلّم الشطرنج · ج1',
+    units: [
+      ['الأساسيات', [['رقعة الشطرنج والقطع', 6], ['كيف تتحرك القطع', 8]]],
+      ['القواعد والتكتيك', [['النقلات الخاصة', 10], ['حياة ملك الشطرنج', 9]]],
+      ['الكش مات', [['مات في نقلة واحدة', 8], ['كش مات بالوزير', 10]]],
+    ],
+    credit: '<strong>المصدر والحقوق:</strong> مبني على كتاب <em>LearningChess — Lessons for Beginners, Workbook for Students Vol. 1</em> (المؤلف: <strong>GM Jozsef Pinter</strong>؛ التحرير: <strong>Shamin de Moraes</strong>). للاستخدام التعليمي غير التجاري فقط.',
+  },
+  fr: {
+    title: 'Apprendre les échecs',
+    kicker: 'Leçons pour débutants · Cahier d’exercices Vol. 1',
+    lede: 'Livre web interactif narré en arabe, français et anglais, basé sur LearningChess de GM Jozsef Pinter (édité par Shamin de Moraes), avec échiquiers animés, narration audio et tests.',
+    open: 'Ouvrir le livre',
+    back: 'Échecs · Vol. 1',
+    units: [
+      ['Fondamentaux', [['L’échiquier et les pièces', 6], ['Comment bougent les pièces', 8]]],
+      ['Règles & Tactique', [['Les coups spéciaux', 10], ['La vie du roi aux échecs', 9]]],
+      ['Échec et mat', [['Mat en un coup', 8], ['Le mat avec la dame', 10]]],
+    ],
+    credit: '<strong>Source & crédits :</strong> Basé sur <em>LearningChess — Lessons for Beginners, Workbook for Students Vol. 1</em> (<strong>GM Jozsef Pinter</strong> ; éd. <strong>Shamin de Moraes</strong>). Usage éducatif non commercial uniquement.',
+  },
+  en: {
+    title: 'Learning Chess',
+    kicker: 'Lessons for Beginners · Workbook for Students Vol. 1',
+    lede: 'An interactive narrated web book in Arabic, French, and English covering the first six beginner lessons by GM Jozsef Pinter (edited by Shamin de Moraes), with animated boards, voice narration, and tests.',
+    open: 'Open the book',
+    back: 'Learning Chess · Vol. 1',
+    units: [
+      ['Fundamentals', [['The Chessboard and the Pieces', 6], ['How the Pieces Move', 8]]],
+      ['Rules & Tactics', [['Special Moves', 10], ['The Life of a Chess King', 9]]],
+      ['Checkmate', [['Mate in One Move', 8], ['Mate by a Queen', 10]]],
+    ],
+    credit: '<strong>Source & Attribution:</strong> Based on <em>LearningChess — Lessons for Beginners, Workbook for Students Vol. 1</em> (Head coach: <strong>GM Jozsef Pinter</strong>; Editor: <strong>Shamin de Moraes</strong>). For <strong>non-commercial educational use only</strong>.',
+  },
+}[LANG];
+document.title = COPY.title + ' — Vol. 1';
+</script>
 <section id="cover">
   <div class="chalk" aria-hidden="true">
     <span style="left:6%;top:13%;--d:1.6">♔ White on the right</span>
@@ -58,11 +105,11 @@ body::before {
     <span style="right:6%;bottom:14%;--d:2.5">2… Qh4#</span>
   </div>
   <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
-  <h1>Learning Chess</h1>
-  <p class="kicker">Lessons for Beginners · Workbook for Students Vol. 1</p>
-  <p class="lede">An interactive animated web book covering the first six beginner lessons by GM Jozsef Pinter (LearningChess), edited by Shamin de Moraes — with animated boards, quizzes, and end-of-chapter tests.</p>
+  <h1 id="bkTitle">Learning Chess</h1>
+  <p class="kicker" id="bkKicker"></p>
+  <p class="lede" id="bkLede"></p>
   <div class="acts">
-    <a class="btn go" href="#contents" data-t="open">Open the book<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn go" href="#contents" id="bkOpen">Open the book<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
     <a class="btn quiet" id="resume" hidden></a>
   </div>
   <p class="meta" id="meta"></p>
@@ -70,32 +117,24 @@ body::before {
 
 <main id="contents">
   <header class="top">
-    <a class="home" href="#book" aria-label="Back to the cover" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>Learning Chess · Vol. 1</strong></a>
+    <a class="home" href="#book" aria-label="Back to the cover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong id="bkBack"></strong></a>
     <span class="prog" id="prog"></span>
   </header>
   <div id="units"></div>
-  <div class="credit-note">
-    <strong>Source &amp; Attribution:</strong> Based on <em>LearningChess — Lessons for Beginners, Workbook for Students Vol. 1</em> (Head coach: <strong>GM Jozsef Pinter</strong>; Editor: <strong>Shamin de Moraes</strong>; Copyright © LearningChess, 2013–2023). For <strong>non-commercial educational use only</strong>. Original PDF: <a href="https://learningchess.net/downloads/LearningChess_Lessons_for_Beginners_-_Workbook_for_Students_Vol_1.pdf" target="_blank" rel="noopener">learningchess.net</a>. Powered by the <a href="https://github.com/DozenTwelve/Papermorph" target="_blank" rel="noopener">Papermorph</a> engine.
-  </div>
+  <div class="credit-note" id="bkCredit"></div>
 </main>
 
 <script>
+document.getElementById('bkTitle').textContent = COPY.title;
+document.getElementById('bkKicker').textContent = COPY.kicker;
+document.getElementById('bkLede').textContent = COPY.lede;
+document.getElementById('bkOpen').childNodes[0].textContent = COPY.open + ' ';
+document.getElementById('bkBack').textContent = COPY.back;
+document.getElementById('bkCredit').innerHTML = COPY.credit + ' <a href="https://learningchess.net/downloads/LearningChess_Lessons_for_Beginners_-_Workbook_for_Students_Vol_1.pdf" target="_blank" rel="noopener">learningchess.net</a> · <a href="https://github.com/DozenTwelve/Papermorph" target="_blank" rel="noopener">Papermorph</a>';
+
 Contents.book({
   start: { unit: 1, chapter: 1 },
-  units: [
-    ['Fundamentals', [
-      ['The Chessboard and the Pieces', 6],
-      ['How the Pieces Move', 8],
-    ]],
-    ['Rules & Tactics', [
-      ['Special Moves', 10],
-      ['The Life of a Chess King', 9],
-    ]],
-    ['Checkmate', [
-      ['Mate in One Move', 8],
-      ['Mate by a Queen', 10],
-    ]],
-  ],
+  units: COPY.units,
   hues: ['#b8842b', '#4e7c59', '#5a789c'],
 });
 </script>

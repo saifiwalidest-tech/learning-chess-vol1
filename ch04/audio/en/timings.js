@@ -1,75 +1,69 @@
 window.TIMINGS = {
   "intro": {
-    "dur": 4.2,
+    "dur": 5.04,
     "marks": {},
     "cues": [
       [
-        0.2,
-        3.8,
-        "Chapter 4: The Life of a Chess King — check, escaping check, and checkmate."
+        0.15,
+        4.94,
+        "Chapter Four: The Life of a Chess King — check, the three escapes, and checkmate."
       ]
-    ],
-    "silent": true
+    ]
   },
   "check": {
-    "dur": 4.2,
+    "dur": 7.66,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "Attacking the enemy king is called giving check, marked with (+)."
+        0.15,
+        7.56,
+        "The goal of chess is to trap the enemy king. Attacking the king is called giving check, written with a plus sign."
       ]
-    ],
-    "silent": true
+    ]
   },
   "escape1": {
-    "dur": 4.6,
+    "dur": 5.47,
     "marks": {},
     "cues": [
       [
-        0.3,
-        4.2,
-        "Escape #1: Move your king to a safe square not attacked by any enemy piece."
+        0.15,
+        5.37,
+        "Escape number one: move the king to a safe square not controlled by any enemy piece."
       ]
-    ],
-    "silent": true
+    ]
   },
   "escape2": {
-    "dur": 4.0,
+    "dur": 4.06,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.6,
-        "Escape #2: Capture the piece giving check!"
+        0.15,
+        3.96,
+        "Escape number two: capture the piece that is giving check."
       ]
-    ],
-    "silent": true
+    ]
   },
   "escape3": {
-    "dur": 4.8,
+    "dur": 8.78,
     "marks": {},
     "cues": [
       [
-        0.3,
-        4.4,
-        "Escape #3: Block (interpose) — works against Queen, Rook, or Bishop checks only."
+        0.15,
+        8.68,
+        "Escape number three: block by placing a piece between the king and attacker. This works only against a queen, rook, or bishop."
       ]
-    ],
-    "silent": true
+    ]
   },
   "mate": {
-    "dur": 4.2,
+    "dur": 4.99,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "When all three escapes fail, it is CHECKMATE (#) — the game is over!"
+        0.15,
+        4.89,
+        "When all three escapes fail, it is checkmate and the game is over immediately."
       ]
-    ],
-    "silent": true
+    ]
   },
   "test": {
     "dur": 1.0,

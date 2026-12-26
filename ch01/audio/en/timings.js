@@ -1,92 +1,85 @@
 window.TIMINGS = {
   "intro": {
-    "dur": 4.2,
+    "dur": 5.09,
     "marks": {},
     "cues": [
       [
-        0.2,
-        3.8,
-        "Welcome to Learning Chess — Chapter 1: The Chessboard and the Pieces."
+        0.15,
+        4.99,
+        "Welcome to Learning Chess for Beginners, Chapter One: The Chessboard and the Pieces."
       ]
-    ],
-    "silent": true
+    ]
   },
   "grid": {
-    "dur": 5.0,
+    "dur": 9.48,
     "marks": {},
     "cues": [
       [
-        0.3,
-        4.6,
-        "A chessboard has 64 squares (8 × 8). Always put a light square on the bottom right: \"white on the right\"."
+        0.15,
+        9.38,
+        "A chessboard has sixty-four squares, eight by eight. Always remember the golden rule: the bottom-right corner must be a light square — white on the right."
       ]
-    ],
-    "silent": true
+    ]
   },
   "lines": {
-    "dur": 6.2,
+    "dur": 12.34,
     "marks": {},
     "cues": [
       [
-        0.3,
-        5.8,
-        "Learn the three key words: Ranks (rows), Files (columns), and Diagonals (slanted lines)."
+        0.15,
+        12.24,
+        "Three key words describe the board: ranks run horizontally from one to eight, files run vertically from a to h, and diagonals slant along the same color. The two long diagonals each have eight squares."
       ]
-    ],
-    "silent": true
+    ]
   },
   "coords": {
-    "dur": 6.0,
+    "dur": 6.34,
     "marks": {},
     "cues": [
       [
-        0.3,
-        5.6,
-        "Every square is named by its file letter first, then its rank number — like d5 or g3."
+        0.15,
+        6.24,
+        "Every square has a unique name: the file letter first, then the rank number — like d5 or g3."
       ]
-    ],
-    "silent": true
+    ]
+  },
+  "pieces": {
+    "dur": 11.21,
+    "marks": {},
+    "cues": [
+      [
+        0.15,
+        11.11,
+        "Each army has sixteen pieces: one king, one queen, two rooks, two bishops, two knights, and eight pawns. One bishop moves on light squares, the other on dark squares."
+      ]
+    ]
+  },
+  "setup": {
+    "dur": 8.93,
+    "marks": {},
+    "cues": [
+      [
+        0.15,
+        8.83,
+        "For the starting position: the white king goes on e1, the queen on d1, flanked by bishops, knights, and rooks in the corners, with eight pawns in front."
+      ]
+    ]
+  },
+  "wrap": {
+    "dur": 8.42,
+    "marks": {},
+    "cues": [
+      [
+        0.15,
+        8.32,
+        "Well done! Remember: sixty-four squares, white on the right, file then rank coordinates, and sixteen pieces per player."
+      ]
+    ]
   },
   "q1": {
     "dur": 1.0,
     "marks": {},
     "cues": [],
-    "silent": true
-  },
-  "pieces": {
-    "dur": 5.4,
-    "marks": {},
-    "cues": [
-      [
-        0.3,
-        5.0,
-        "Meet both armies: King, Queen, 2 Rooks, 2 Bishops, 2 Knights, and 8 Pawns each."
-      ]
-    ],
-    "silent": true
-  },
-  "setup": {
-    "dur": 7.2,
-    "marks": {},
-    "cues": [
-      [
-        0.3,
-        6.8,
-        "Line up all 32 pieces in the official starting position: White on ranks 1–2, Black on ranks 7–8."
-      ]
-    ],
-    "silent": true
-  },
-  "wrap": {
-    "dur": 4.2,
-    "marks": {},
-    "cues": [
-      [
-        0.3,
-        3.8,
-        "Great job! Let’s review the four key ideas from Chapter 1."
-      ]
-    ],
     "silent": true
   },
   "test": {

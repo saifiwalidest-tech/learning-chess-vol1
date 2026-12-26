@@ -1,87 +1,80 @@
 window.TIMINGS = {
   "intro": {
-    "dur": 4.2,
+    "dur": 7.63,
     "marks": {},
     "cues": [
       [
-        0.2,
-        3.8,
-        "Chapter 2: How the Pieces Move — from the slow king to the mighty queen."
+        0.15,
+        7.53,
+        "Chapter Two: How the Pieces Move. Let us learn the king, rook, bishop, queen, knight, and pawn."
       ]
-    ],
-    "silent": true
+    ]
   },
   "king": {
-    "dur": 4.2,
+    "dur": 5.86,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "The king moves one square in any direction — up to 8 moves from the center."
+        0.15,
+        5.76,
+        "The king moves one square in any direction, as long as no friendly piece occupies that square."
       ]
-    ],
-    "silent": true
+    ]
   },
   "rook": {
-    "dur": 4.5,
+    "dur": 6.77,
     "marks": {},
     "cues": [
       [
-        0.3,
-        4.1,
-        "The rook moves straight along any rank or file, any number of squares."
+        0.15,
+        6.67,
+        "The rook moves any number of squares in a straight horizontal or vertical line, and cannot jump over other pieces."
       ]
-    ],
-    "silent": true
+    ]
   },
   "bishop": {
-    "dur": 4.2,
+    "dur": 6.62,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "The bishop moves diagonally and stays on the same square color forever."
+        0.15,
+        6.52,
+        "The bishop moves diagonally any number of squares, staying on its starting square color for the entire game."
       ]
-    ],
-    "silent": true
+    ]
   },
   "queen": {
-    "dur": 4.2,
+    "dur": 5.62,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "The queen combines the rook and bishop: horizontal, vertical, and diagonal!"
+        0.15,
+        5.52,
+        "The queen is the most powerful piece because she combines the moves of both the rook and the bishop."
       ]
-    ],
-    "silent": true
+    ]
   },
   "knight": {
-    "dur": 7.0,
+    "dur": 8.98,
     "marks": {},
     "cues": [
       [
-        0.3,
-        6.6,
-        "The knight leaps in an L-shape and always switches square color. Watch the gallop!"
+        0.15,
+        8.88,
+        "The knight moves in an L-shape: two squares one way and one sideways. It is the only piece that can jump, and it always changes square color."
       ]
-    ],
-    "silent": true
+    ]
   },
   "pawn": {
-    "dur": 5.8,
+    "dur": 7.34,
     "marks": {},
     "cues": [
       [
-        0.3,
-        5.4,
-        "Pawns move straight forward (1 or 2 squares on their first move) and never backward."
+        0.15,
+        7.24,
+        "Pawns move straight forward and never backward. Only on their first move may they advance one or two squares."
       ]
-    ],
-    "silent": true
+    ]
   },
   "q1": {
     "dur": 1.0,

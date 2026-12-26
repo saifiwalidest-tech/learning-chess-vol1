@@ -1,63 +1,58 @@
 window.TIMINGS = {
   "intro": {
-    "dur": 4.2,
+    "dur": 4.49,
     "marks": {},
     "cues": [
       [
-        0.2,
-        3.8,
-        "Chapter 5: Mate in One Move — classic checkmates and stalemate."
+        0.15,
+        4.39,
+        "Chapter Five: Mate in One Move — classic checkmates and stalemate."
       ]
-    ],
-    "silent": true
+    ]
   },
   "backrank": {
-    "dur": 4.2,
+    "dur": 5.06,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "Back-rank mate: the enemy king is trapped behind its own pawns on the 8th rank."
+        0.15,
+        4.96,
+        "Back-rank mate strikes when the opponent’s own pawns trap their king on the eighth rank."
       ]
-    ],
-    "silent": true
+    ]
   },
   "underpromo": {
-    "dur": 4.2,
+    "dur": 5.14,
     "marks": {},
     "cues": [
       [
-        0.3,
-        3.8,
-        "Sometimes promoting to a knight (d7–d8N#) delivers instant checkmate!"
+        0.15,
+        5.04,
+        "Sometimes promoting a pawn into a knight instead of a queen delivers instant checkmate."
       ]
-    ],
-    "silent": true
+    ]
   },
   "fools": {
-    "dur": 6.8,
+    "dur": 8.11,
     "marks": {},
     "cues": [
       [
-        0.3,
-        6.4,
-        "Fool’s Mate is the fastest checkmate in chess: 1. f4 e6 2. g4?? Qh4#."
+        0.15,
+        8.01,
+        "Fool’s Mate is the fastest checkmate in chess, taking just two moves: f4, e6, g4 blunder, and Queen to h4 checkmate."
       ]
-    ],
-    "silent": true
+    ]
   },
   "stalemate": {
-    "dur": 4.5,
+    "dur": 7.75,
     "marks": {},
     "cues": [
       [
-        0.3,
-        4.1,
-        "Stalemate: NOT in check, but zero legal moves. The game ends in a draw (½–½)!"
+        0.15,
+        7.65,
+        "Stalemate happens when a player is not in check yet has zero legal moves. The game is a draw, half a point each."
       ]
-    ],
-    "silent": true
+    ]
   },
   "test": {
     "dur": 1.0,

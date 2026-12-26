@@ -10,10 +10,11 @@
 <body>
 <script src="../lib/engine.js"></script>
 <script src="../lib/chess.js"></script>
-<script src="audio/en/timings.js"></script>
+<script src="../lib/i18n.js"></script>
+<script>window.__LANG = LC_I18N.loadTimingsScript();</script>
 <script>
 'use strict';
-const CHAPTER = { number: 5, title: 'Mate in One Move', minutes: 8, next: '../ch06/', language: 'en' };
+const CHAPTER = { number: 5, title: 'Mate in One Move', minutes: 8, next: '../ch06/', language: window.__LANG || 'ar' };
 const { board, highlight, markX, arrow, movePiece, addPiece, removePiece, sideCard, notationBadge, PAL } = CHESS;
 
 const BEATS = [
