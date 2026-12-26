@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.28,
-        "Chapitre quatre : la vie du roi — l’échec, les trois parades et l’échec et mat."
+        "Chapitre quatre : la vie du roi — l’échec, les trois parades et l’échec et mat.",
+        5.28
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.48,
-        "Le but des échecs est de piéger le roi adverse. Attaquer le roi s’appelle faire échec, noté par un signe plus."
+        "Le but des échecs est de piéger le roi adverse. Attaquer le roi s’appelle faire échec, noté par un signe plus.",
+        7.48
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.61,
-        "Première parade : déplacer le roi vers une case sûre qui n’est contrôlée par aucune pièce adverse."
+        "Première parade : déplacer le roi vers une case sûre qui n’est contrôlée par aucune pièce adverse.",
+        5.61
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        3.96,
-        "Deuxième parade : capturer la pièce qui donne échec."
+        "Deuxième parade : capturer la pièce qui donne échec.",
+        3.96
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        9.07,
-        "Troisième parade : interposer une pièce. Cela fonctionne uniquement contre la dame, la tour ou le fou, jamais contre un cavalier ou un pion."
+        "Troisième parade : interposer une pièce. Cela fonctionne uniquement contre la dame, la tour ou le fou, jamais contre un cavalier ou un pion.",
+        9.07
       ]
     ]
   },
@@ -60,8 +60,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        4.63,
-        "Lorsque les trois parades échouent, c’est échec et mat et la partie est terminée."
+        "Lorsque les trois parades échouent, c’est échec et mat et la partie est terminée.",
+        4.63
       ]
     ]
   },

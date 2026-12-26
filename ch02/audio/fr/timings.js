@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.64,
-        "Chapitre deux : comment bougent les pièces. Découvrons le roi, la tour, le fou, la dame, le cavalier et le pion."
+        "Chapitre deux : comment bougent les pièces. Découvrons le roi, la tour, le fou, la dame, le cavalier et le pion.",
+        8.64
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.71,
-        "Le roi se déplace d’une seule case dans toutes les directions, sauf si une pièce amie occupe la case."
+        "Le roi se déplace d’une seule case dans toutes les directions, sauf si une pièce amie occupe la case.",
+        5.71
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.14,
-        "La tour se déplace d’autant de cases qu’elle veut en ligne droite, horizontalement ou verticalement, sans sauter."
+        "La tour se déplace d’autant de cases qu’elle veut en ligne droite, horizontalement ou verticalement, sans sauter.",
+        6.14
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.35,
-        "Le fou se déplace en diagonale et reste toute la partie sur les cases de sa couleur d’origine."
+        "Le fou se déplace en diagonale et reste toute la partie sur les cases de sa couleur d’origine.",
+        5.35
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.92,
-        "La dame est la pièce la plus puissante : elle combine les mouvements de la tour et du fou dans toutes les directions."
+        "La dame est la pièce la plus puissante : elle combine les mouvements de la tour et du fou dans toutes les directions.",
+        5.92
       ]
     ]
   },
@@ -60,8 +60,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.4,
-        "Le cavalier avance en L : deux cases puis une de côté. C’est la seule pièce qui peut sauter, et il change toujours de couleur de case."
+        "Le cavalier avance en L : deux cases puis une de côté. C’est la seule pièce qui peut sauter, et il change toujours de couleur de case.",
+        8.4
       ]
     ]
   },
@@ -71,8 +71,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.86,
-        "Le pion avance tout droit et ne recule jamais. À son tout premier coup, il peut avancer d’une ou deux cases."
+        "Le pion avance tout droit et ne recule jamais. À son tout premier coup, il peut avancer d’une ou deux cases.",
+        6.86
       ]
     ]
   },

@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        4.94,
-        "Chapter Four: The Life of a Chess King — check, the three escapes, and checkmate."
+        "Chapter Four: The Life of a Chess King — check, the three escapes, and checkmate.",
+        4.94
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.56,
-        "The goal of chess is to trap the enemy king. Attacking the king is called giving check, written with a plus sign."
+        "The goal of chess is to trap the enemy king. Attacking the king is called giving check, written with a plus sign.",
+        7.56
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.37,
-        "Escape number one: move the king to a safe square not controlled by any enemy piece."
+        "Escape number one: move the king to a safe square not controlled by any enemy piece.",
+        5.37
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        3.96,
-        "Escape number two: capture the piece that is giving check."
+        "Escape number two: capture the piece that is giving check.",
+        3.96
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.68,
-        "Escape number three: block by placing a piece between the king and attacker. This works only against a queen, rook, or bishop."
+        "Escape number three: block by placing a piece between the king and attacker. This works only against a queen, rook, or bishop.",
+        8.68
       ]
     ]
   },
@@ -60,8 +60,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        4.89,
-        "When all three escapes fail, it is checkmate and the game is over immediately."
+        "When all three escapes fail, it is checkmate and the game is over immediately.",
+        4.89
       ]
     ]
   },

@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.32,
-        "Chapter Six: Mate by a Queen — the Kiss of Death, opposition, and the cage method."
+        "Chapter Six: Mate by a Queen — the Kiss of Death, opposition, and the cage method.",
+        5.32
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.95,
-        "The Kiss of Death puts your queen right beside the enemy king on the edge, protected by your own king."
+        "The Kiss of Death puts your queen right beside the enemy king on the edge, protected by your own king.",
+        5.95
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.38,
-        "When both kings face each other with one square between them, they are in opposition, sealing off escape squares."
+        "When both kings face each other with one square between them, they are in opposition, sealing off escape squares.",
+        6.38
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.41,
-        "Do not give random checks! Shrink the cage patiently step by step until the enemy king reaches the edge."
+        "Do not give random checks! Shrink the cage patiently step by step until the enemy king reaches the edge.",
+        7.41
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.56,
-        "Watch out for the top beginner trap: once the enemy king is on the edge, stop shrinking the cage to avoid stalemate, and march your own king closer."
+        "Watch out for the top beginner trap: once the enemy king is on the edge, stop shrinking the cage to avoid stalemate, and march your own king closer.",
+        8.56
       ]
     ]
   },

@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        4.34,
-        "Chapitre cinq : mat en un coup — les schémas classiques et le pat."
+        "Chapitre cinq : mat en un coup — les schémas classiques et le pat.",
+        4.34
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        4.72,
-        "Le mat du couloir arrive quand les pions enferment leur propre roi sur la huitième rangée."
+        "Le mat du couloir arrive quand les pions enferment leur propre roi sur la huitième rangée.",
+        4.72
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.4,
-        "Parfois, promouvoir un pion en cavalier plutôt qu’en dame donne immédiatement échec et mat."
+        "Parfois, promouvoir un pion en cavalier plutôt qu’en dame donne immédiatement échec et mat.",
+        5.4
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.58,
-        "Le mat du lion est le plus rapide en deux coups : f4, e6, g4 gaffe terrible, puis Dh4 échec et mat."
+        "Le mat du lion est le plus rapide en deux coups : f4, e6, g4 gaffe terrible, puis Dh4 échec et mat.",
+        7.58
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.04,
-        "Le pat : le roi n’est pas en échec mais n’a aucun coup légal. La partie se termine par un match nul, un demi-point chacun."
+        "Le pat : le roi n’est pas en échec mais n’a aucun coup légal. La partie se termine par un match nul, un demi-point chacun.",
+        8.04
       ]
     ]
   },

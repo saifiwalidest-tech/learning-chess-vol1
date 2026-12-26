@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        5.37,
-        "Chapter Three: Special Moves — capture, en passant, promotion, and castling."
+        "Chapter Three: Special Moves — capture, en passant, promotion, and castling.",
+        5.37
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.56,
-        "A capture removes an enemy piece by moving onto its square, written with an x. Pawns capture diagonally, not straight ahead."
+        "A capture removes an enemy piece by moving onto its square, written with an x. Pawns capture diagonally, not straight ahead.",
+        7.56
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.05,
-        "Learn three vital ideas: control of reachable squares, attacking an enemy piece, and protecting a friendly piece."
+        "Learn three vital ideas: control of reachable squares, attacking an enemy piece, and protecting a friendly piece.",
+        7.05
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.27,
-        "En passant lets a pawn capture an enemy pawn that jumped two squares past its controlled square, only on the very next move."
+        "En passant lets a pawn capture an enemy pawn that jumped two squares past its controlled square, only on the very next move.",
+        7.27
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.04,
-        "When a pawn reaches the last rank, it promotes into a queen, rook, bishop, or knight of your choice."
+        "When a pawn reaches the last rank, it promotes into a queen, rook, bishop, or knight of your choice.",
+        6.04
       ]
     ]
   },
@@ -60,8 +60,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.89,
-        "Castling tucks your king into safety in one move with the rook: kingside castling 0-0, or queenside castling 0-0-0."
+        "Castling tucks your king into safety in one move with the rook: kingside castling 0-0, or queenside castling 0-0-0.",
+        7.89
       ]
     ]
   },

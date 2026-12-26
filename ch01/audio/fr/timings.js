@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.01,
-        "Bienvenue dans Apprendre les échecs pour débutants, chapitre un : l’échiquier et les pièces."
+        "Bienvenue dans Apprendre les échecs pour débutants, chapitre un : l’échiquier et les pièces.",
+        6.01
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.09,
-        "L’échiquier compte soixante-quatre cases, huit sur huit. Retenez toujours la règle d’or : la case en bas à droite doit être claire."
+        "L’échiquier compte soixante-quatre cases, huit sur huit. Retenez toujours la règle d’or : la case en bas à droite doit être claire.",
+        8.09
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        11.85,
-        "Trois mots clés décrivent l’échiquier : les rangées horizontales de un à huit, les colonnes verticales de a à h, et les diagonales de même couleur. Les deux grandes diagonales comptent huit cases."
+        "Trois mots clés décrivent l’échiquier : les rangées horizontales de un à huit, les colonnes verticales de a à h, et les diagonales de même couleur. Les deux grandes diagonales comptent huit cases.",
+        11.85
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.1,
-        "Chaque case porte un nom unique : d’abord la lettre de la colonne, puis le chiffre de la rangée, comme d5 ou g3."
+        "Chaque case porte un nom unique : d’abord la lettre de la colonne, puis le chiffre de la rangée, comme d5 ou g3.",
+        7.1
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        11.01,
-        "Chaque armée compte seize pièces : un roi, une dame, deux tours, deux fous, deux cavaliers et huit pions. Un fou reste sur les cases claires, l’autre sur les cases sombres."
+        "Chaque armée compte seize pièces : un roi, une dame, deux tours, deux fous, deux cavaliers et huit pions. Un fou reste sur les cases claires, l’autre sur les cases sombres.",
+        11.01
       ]
     ]
   },
@@ -60,8 +60,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.88,
-        "Pour la position de départ : le roi blanc sur e1, la dame sur d1, puis les fous, les cavaliers et les tours dans les coins, devant une ligne de huit pions."
+        "Pour la position de départ : le roi blanc sur e1, la dame sur d1, puis les fous, les cavaliers et les tours dans les coins, devant une ligne de huit pions.",
+        8.88
       ]
     ]
   },
@@ -71,8 +71,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        9.0,
-        "Bravo ! Retenez l’essentiel : soixante-quatre cases, case claire à droite, nom colonne puis rangée, et seize pièces par joueur."
+        "Bravo ! Retenez l’essentiel : soixante-quatre cases, case claire à droite, nom colonne puis rangée, et seize pièces par joueur.",
+        9.0
       ]
     ]
   },

@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        4.99,
-        "Welcome to Learning Chess for Beginners, Chapter One: The Chessboard and the Pieces."
+        "Welcome to Learning Chess for Beginners, Chapter One: The Chessboard and the Pieces.",
+        4.99
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        9.38,
-        "A chessboard has sixty-four squares, eight by eight. Always remember the golden rule: the bottom-right corner must be a light square — white on the right."
+        "A chessboard has sixty-four squares, eight by eight. Always remember the golden rule: the bottom-right corner must be a light square — white on the right.",
+        9.38
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        12.24,
-        "Three key words describe the board: ranks run horizontally from one to eight, files run vertically from a to h, and diagonals slant along the same color. The two long diagonals each have eight squares."
+        "Three key words describe the board: ranks run horizontally from one to eight, files run vertically from a to h, and diagonals slant along the same color. The two long diagonals each have eight squares.",
+        12.24
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.24,
-        "Every square has a unique name: the file letter first, then the rank number — like d5 or g3."
+        "Every square has a unique name: the file letter first, then the rank number — like d5 or g3.",
+        6.24
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        11.11,
-        "Each army has sixteen pieces: one king, one queen, two rooks, two bishops, two knights, and eight pawns. One bishop moves on light squares, the other on dark squares."
+        "Each army has sixteen pieces: one king, one queen, two rooks, two bishops, two knights, and eight pawns. One bishop moves on light squares, the other on dark squares.",
+        11.11
       ]
     ]
   },
@@ -60,8 +60,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.83,
-        "For the starting position: the white king goes on e1, the queen on d1, flanked by bishops, knights, and rooks in the corners, with eight pawns in front."
+        "For the starting position: the white king goes on e1, the queen on d1, flanked by bishops, knights, and rooks in the corners, with eight pawns in front.",
+        8.83
       ]
     ]
   },
@@ -71,8 +71,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        8.32,
-        "Well done! Remember: sixty-four squares, white on the right, file then rank coordinates, and sixteen pieces per player."
+        "Well done! Remember: sixty-four squares, white on the right, file then rank coordinates, and sixteen pieces per player.",
+        8.32
       ]
     ]
   },

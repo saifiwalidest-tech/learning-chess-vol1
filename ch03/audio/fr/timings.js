@@ -5,8 +5,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.21,
-        "Chapitre trois : les coups spéciaux — la prise, la prise en passant, la promotion et le roque."
+        "Chapitre trois : les coups spéciaux — la prise, la prise en passant, la promotion et le roque.",
+        6.21
       ]
     ]
   },
@@ -16,8 +16,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.99,
-        "La prise consiste à remplacer une pièce adverse sur sa case, notée par un x. On ne prend jamais ses propres pièces."
+        "La prise consiste à remplacer une pièce adverse sur sa case, notée par un x. On ne prend jamais ses propres pièces.",
+        7.99
       ]
     ]
   },
@@ -27,8 +27,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.48,
-        "Retenez trois notions clés : le contrôle des cases, l’attaque d’une pièce ennemie et la protection d’une pièce alliée."
+        "Retenez trois notions clés : le contrôle des cases, l’attaque d’une pièce ennemie et la protection d’une pièce alliée.",
+        6.48
       ]
     ]
   },
@@ -38,8 +38,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        7.82,
-        "La prise en passant est unique aux pions : si un pion adverse avance de deux cases en passant devant votre contrôle, vous pouvez le prendre immédiatement."
+        "La prise en passant est unique aux pions : si un pion adverse avance de deux cases en passant devant votre contrôle, vous pouvez le prendre immédiatement.",
+        7.82
       ]
     ]
   },
@@ -49,8 +49,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.19,
-        "Quand un pion atteint la dernière rangée, il est promu en dame, tour, fou ou cavalier selon votre choix."
+        "Quand un pion atteint la dernière rangée, il est promu en dame, tour, fou ou cavalier selon votre choix.",
+        6.19
       ]
     ]
   },
@@ -60,8 +60,8 @@ window.TIMINGS = {
     "cues": [
       [
         0.15,
-        6.96,
-        "Le roque met le roi à l’abri en un seul coup avec la tour : petit roque 0-0 et grand roque 0-0-0."
+        "Le roque met le roi à l’abri en un seul coup avec la tour : petit roque 0-0 et grand roque 0-0-0.",
+        6.96
       ]
     ]
   },
