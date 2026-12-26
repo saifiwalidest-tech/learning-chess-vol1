@@ -20,3 +20,8 @@ An interactive animated web book built with the [Papermorph](https://github.com/
 ## Live Site
 
 Static site powered by GitHub Pages. No backend, no build step required.
+
+
+---
+
+**حقوق الملكية الفكرية والإنتاج الرقمي:** © **saifistudio** — **نادي القلعة للشطرنج بسكرة (C.S.T.B)**.
