@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. How the Pieces Move</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chess.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: 'How the Pieces Move', minutes: 8, next: '../ch03/', language: 'en' };
+const { board, highlight, markDot, arrow, movePiece, sideCard, notationBadge, PAL } = CHESS;
+
+const BEATS = [
+  ['intro', 'How the Pieces Move', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, 'Unit 1 · Chapter 2', { x: 800, y: 300, size: 28, fill: COL.dim, anchor: 'middle', weight: 600 });
+    T(g, 'How the Pieces Move', { x: 800, y: 410, size: 84, weight: 700, anchor: 'middle' });
+    T(g, 'King · Rook · Bishop · Queen · Knight · Pawn', { x: 800, y: 510, size: 32, fill: PAL.arrowGreen, anchor: 'middle', weight: 600 });
+    tw(g, { o: 1, y: 0 }, 0.2, 0.9, out);
+    tw(g, { o: 0, y: -20 }, D - 0.8, 0.7);
+  }],
+  ['king', 'The King', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/8/8/4K3/8/8', t0: 0.1 });
+    ['d4','e4','f4','d3','f3','d2','e2','f2'].forEach((sq, i) => markDot(b, sq, PAL.hiGreen, 0.6 + i * 0.1));
+    arrow(b, 'e3', 'e4', PAL.arrowGold, 2.0);
+    movePiece(b, 'e3', 'e4', 2.6, 0.7);
+    notationBadge(p, '1. Ke3–e4', 720, 560, 2.5);
+    sideCard(p, 'The King', [
+      { text: '• Moves 1 square in any direction', t0: 0.4, weight: 700 },
+      { text: '• Up to 8 possible moves from the center', t0: 1.0 },
+      { text: '• Cannot move onto a square occupied', t0: 1.6 },
+      { text: '  by a friendly piece', t0: 2.0 },
+      { text: '• Example: 1. Ke3–e4', t0: 2.5, color: PAL.arrowGold, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['rook', 'The Rook', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/8/2R5/8/8/8', t0: 0.1 });
+    ['c5','c6','c7','c8','c3','c2','c1'].forEach((sq, i) => markDot(b, sq, PAL.hiBlue, 0.6 + i * 0.08));
+    ['a4','b4','d4','e4','f4','g4','h4'].forEach((sq, i) => markDot(b, sq, PAL.hiGold, 1.3 + i * 0.08));
+    arrow(b, 'c4', 'g4', PAL.arrowGold, 2.4);
+    movePiece(b, 'c4', 'g4', 3.0, 0.75);
+    notationBadge(p, '1. Rc4–g4', 720, 560, 2.9, PAL.arrowBlue);
+    sideCard(p, 'The Rook', [
+      { text: '• Moves any number of squares', t0: 0.4, weight: 700 },
+      { text: '• Straight lines only: vertical or horizontal', t0: 0.9 },
+      { text: '• Much faster than the king!', t0: 1.6 },
+      { text: '• Horizontal example: 1. Rc4–g4', t0: 2.4, color: PAL.arrowGold, weight: 700 },
+      { text: '• Cannot jump over other pieces', t0: 3.4, color: PAL.arrowRed },
+    ], { t0: 0.3 });
+  }],
+  ['bishop', 'The Bishop', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/2b5/8/8/8/8', t0: 0.1 });
+    ['a7','b6','d4','e3','f2','g1','a3','b4','d6','e7','f8'].forEach((sq, i) => markDot(b, sq, PAL.hiGreen, 0.6 + i * 0.07));
+    arrow(b, 'c5', 'g1', PAL.arrowGreen, 2.0);
+    movePiece(b, 'c5', 'g1', 2.6, 0.8);
+    notationBadge(p, '1… Bc5–g1', 720, 560, 2.5, PAL.arrowGreen);
+    sideCard(p, 'The Bishop', [
+      { text: '• Moves any number of squares diagonally', t0: 0.4, weight: 700 },
+      { text: '• Light-squared bishop stays on LIGHT squares', t0: 1.0 },
+      { text: '• Dark-squared bishop stays on DARK squares', t0: 1.6 },
+      { text: '• Longest move from c5: 1… Bc5–g1', t0: 2.2, color: PAL.arrowGreen, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['queen', 'The Queen', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/8/3Q4/8/8/8', t0: 0.1 });
+    // Rook rays (red)
+    arrow(b, 'd4', 'd8', PAL.arrowRed, 0.6);
+    arrow(b, 'd4', 'd1', PAL.arrowRed, 0.8);
+    arrow(b, 'd4', 'a4', PAL.arrowRed, 1.0);
+    arrow(b, 'd4', 'h4', PAL.arrowRed, 1.2);
+    // Bishop rays (blue)
+    arrow(b, 'd4', 'h8', PAL.arrowBlue, 1.8);
+    arrow(b, 'd4', 'a1', PAL.arrowBlue, 2.0);
+    arrow(b, 'd4', 'a7', PAL.arrowBlue, 2.2);
+    arrow(b, 'd4', 'g1', PAL.arrowBlue, 2.4);
+    sideCard(p, 'The Queen', [
+      { text: '• Queen = Rook + Bishop combined!', t0: 0.4, weight: 700, color: PAL.frameDark },
+      { text: '• Red arrows: horizontal & vertical moves', t0: 0.8, color: PAL.arrowRed, weight: 600 },
+      { text: '• Blue arrows: diagonal moves', t0: 1.8, color: PAL.arrowBlue, weight: 600 },
+      { text: '• Up to 27 squares from the center!', t0: 2.8, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['knight', 'The Knight (L-Shape Gallop)', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/n7/8/8/8/8/8', t0: 0.1 });
+    const gallop = [['a6','b4','1… Na6–b4'], ['b4','c2','2… Nb4–c2'], ['c2','e3','3… Nc2–e3'], ['e3','f5','4… Ne3–f5'], ['f5','g7','5… Nf5–g7']];
+    gallop.forEach(([from, to], i) => {
+      const t = 0.8 + i * 1.1;
+      arrow(b, from, to, PAL.arrowGold, t);
+      movePiece(b, from, to, t + 0.3, 0.55);
+    });
+    sideCard(p, 'The Knight', [
+      { text: '• Moves in a special L-shape:', t0: 0.4, weight: 700 },
+      { text: '  2 squares one way, then 1 square sideways', t0: 0.8 },
+      { text: '• Always switches square color!', t0: 1.6, color: PAL.arrowGreen, weight: 700 },
+      { text: '  (light → dark, dark → light)', t0: 2.1 },
+      { text: '• The ONLY piece that can jump over others', t0: 3.0, color: PAL.arrowBlue, weight: 700 },
+      { text: '• Book gallop: Na6–b4–c2–e3–f5–g7', t0: 4.0, color: PAL.arrowGold, weight: 600 },
+    ], { t0: 0.3 });
+  }],
+  ['pawn', 'The Pawn', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/2p5/8/8/8/8/4P3/8', t0: 0.1 });
+    arrow(b, 'e2', 'e4', PAL.arrowGreen, 0.9);
+    movePiece(b, 'e2', 'e4', 1.4, 0.65);
+    arrow(b, 'c7', 'c6', PAL.arrowBlue, 2.5);
+    movePiece(b, 'c7', 'c6', 3.0, 0.65);
+    arrow(b, 'e4', 'e5', PAL.arrowGreen, 4.1);
+    movePiece(b, 'e4', 'e5', 4.6, 0.65);
+    sideCard(p, 'The Pawn', [
+      { text: '• Moves straight forward, NEVER backward', t0: 0.4, weight: 700 },
+      { text: '• White pawns move UP; Black pawns move DOWN', t0: 0.9 },
+      { text: '• On its FIRST move: 1 OR 2 squares forward', t0: 1.5, color: PAL.arrowGreen, weight: 700 },
+      { text: '• Example: 1. e2–e4 (two squares)', t0: 2.0 },
+      { text: '• Example: 1… c7–c6 (one square)', t0: 2.8 },
+      { text: '• After moving once: 1 square only (2. e4–e5)', t0: 4.0 },
+    ], { t0: 0.3 });
+  }],
+  ['q1', 'Quick check — Piece movement', () => { panel(0); }, { ask: done => quiz(BAND, [
+    {
+      id: 'c2-q1',
+      prompt: ['A white pawn is on its starting square (2nd rank). How far can it move forward?'],
+      build: choice([['One square only'], ['Two squares only'], ['One or two squares']], 2, 'Correct! Only on its very first move may a pawn advance 1 or 2 squares.'),
+    },
+    {
+      id: 'c2-q2',
+      prompt: ['Which pawn is allowed to move backward?'],
+      build: choice([['The white pawn'], ['The black pawn'], ['Neither pawn']], 2, 'Right! Pawns never move backward.'),
+    },
+  ], done) }],
+  ['test', 'Chapter 2 Test', () => { panel(0); }, { ask: done => quiz(SCREEN, [
+    {
+      id: 'c2-t1',
+      prompt: ['Which piece moves like both a rook and a bishop combined?'],
+      build: choice([['The King'], ['The Queen'], ['The Knight']], 1, 'Yes! The queen moves horizontally, vertically, and diagonally.'),
+    },
+    {
+      id: 'c2-t2',
+      prompt: ['Every time a knight moves, what happens to the color of its square?'],
+      build: choice([['It stays the same color'], ['It always changes color'], ['It moves only on dark squares']], 1, 'Correct! A knight’s L-shape move always takes it from light to dark or dark to light.'),
+    },
+    {
+      id: 'c2-t3',
+      prompt: ['A bishop that starts the game on a dark square…'],
+      build: choice([['Can jump to a light square once'], ['Always stays on dark squares'], ['Moves one square at a time']], 1, 'Yes! Because bishops move diagonally, they never change square color.'),
+    },
+  ], done, 'Chapter 2 Test') }],
+  ['finish', 'Finished Chapter 2', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

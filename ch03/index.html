@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Special Moves</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chess.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: 'Special Moves', minutes: 10, next: '../ch04/', language: 'en' };
+const { board, highlight, markDot, arrow, movePiece, addPiece, removePiece, sideCard, notationBadge, PAL } = CHESS;
+
+const BEATS = [
+  ['intro', 'Special Moves', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, 'Unit 2 · Chapter 3', { x: 800, y: 300, size: 28, fill: COL.dim, anchor: 'middle', weight: 600 });
+    T(g, 'Special Moves', { x: 800, y: 410, size: 84, weight: 700, anchor: 'middle' });
+    T(g, 'Capture · En Passant · Promotion · Castling', { x: 800, y: 510, size: 32, fill: PAL.arrowGreen, anchor: 'middle', weight: 600 });
+    tw(g, { o: 1, y: 0 }, 0.2, 0.9, out);
+    tw(g, { o: 0, y: -20 }, D - 0.8, 0.7);
+  }],
+  ['capture', 'Capture (x)', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: 'rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R', t0: 0.1 });
+    highlight(b, 'f3', PAL.hiGreen, 0.7, 0.55);
+    highlight(b, 'e5', PAL.hiRed, 1.1, 0.55);
+    arrow(b, 'f3', 'e5', PAL.arrowRed, 1.5);
+    movePiece(b, 'f3', 'e5', 2.2, 0.75);
+    notationBadge(p, '3. Nf3xe5', 720, 560, 2.1, PAL.arrowRed);
+    sideCard(p, 'Capturing a Piece', [
+      { text: '• Moves onto an enemy piece’s square', t0: 0.4, weight: 700 },
+      { text: '• Removes the enemy piece from the board', t0: 0.9 },
+      { text: '• Written with the letter "x" (e.g. Nf3xe5)', t0: 1.5, color: PAL.arrowRed, weight: 700 },
+      { text: '• You can NEVER capture your own pieces', t0: 2.4 },
+      { text: '• Pawns capture diagonally, not straight!', t0: 3.1, color: PAL.arrowGreen, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['pawncap', 'Control, Attack & Protection', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/3p4/5n2/8/6B1/8', t0: 0.1 });
+    ['d5','e6','g6','h5','h3','g2','e2','d3'].forEach((sq, i) => markDot(b, sq, PAL.hiGreen, 0.6 + i * 0.08));
+    arrow(b, 'f4', 'g2', PAL.arrowRed, 1.7);
+    arrow(b, 'f4', 'd5', PAL.arrowBlue, 2.5);
+    sideCard(p, 'Three Important Ideas', [
+      { text: '• Control: squares a piece can move to', t0: 0.4, color: PAL.arrowGreen, weight: 700 },
+      { text: '• Attack: enemy piece on a controlled square', t0: 1.6, color: PAL.arrowRed, weight: 700 },
+      { text: '  (Knight attacks the g2-bishop)', t0: 2.0, size: 25, color: COL.dim },
+      { text: '• Protect: friendly piece on a controlled square', t0: 2.5, color: PAL.arrowBlue, weight: 700 },
+      { text: '  (Knight protects the d5-pawn)', t0: 2.9, size: 25, color: COL.dim },
+    ], { t0: 0.3 });
+  }],
+  ['enpassant', 'En Passant ("in passing")', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/8/6p1/8/5P2/8', t0: 0.1 });
+    arrow(b, 'f2', 'f4', PAL.arrowBlue, 0.8);
+    movePiece(b, 'f2', 'f4', 1.4, 0.65);
+    highlight(b, 'f3', PAL.hiGold, 2.3, 0.65);
+    arrow(b, 'g4', 'f3', PAL.arrowRed, 2.8);
+    movePiece(b, 'g4', 'f3', 3.5, 0.65);
+    removePiece(b, 'f4', 3.85, 0.35);
+    notationBadge(p, '1. f2–f4  1… g4xf3 e.p.', 720, 560, 3.0, PAL.frameDark);
+    sideCard(p, 'En Passant', [
+      { text: '• White pawn jumps 2 squares: f2–f4', t0: 0.8 },
+      { text: '• It passes f3, controlled by Black’s g4-pawn', t0: 2.0, color: PAL.arrowGold, weight: 700 },
+      { text: '• Black captures "in passing": g4xf3', t0: 2.8, color: PAL.arrowRed, weight: 700 },
+      { text: '• White’s f4-pawn is removed!', t0: 3.7 },
+      { text: '• Only allowed immediately on the next move', t0: 4.4, color: COL.dim },
+    ], { t0: 0.3 });
+  }],
+  ['promo', 'Pawn Promotion', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/3P4/8/8/8/8/8/8', t0: 0.1 });
+    highlight(b, 'd8', PAL.hiGold, 0.7, 0.65);
+    arrow(b, 'd7', 'd8', PAL.arrowGold, 1.1);
+    movePiece(b, 'd7', 'd8', 1.7, 0.6);
+    removePiece(b, 'd8', 2.4, 0.2);
+    addPiece(b, 'd8', 'Q', 2.55);
+    notationBadge(p, '1. d7–d8Q', 720, 560, 2.3, PAL.arrowGold);
+    sideCard(p, 'Pawn Promotion', [
+      { text: '• When a pawn reaches the last rank…', t0: 0.4, weight: 700 },
+      { text: '• It transforms into a new piece!', t0: 1.4, color: PAL.arrowGold, weight: 700 },
+      { text: '• Choice of: Queen, Rook, Bishop, or Knight', t0: 2.3 },
+      { text: '• Cannot become a King or stay a Pawn', t0: 3.1, color: PAL.arrowRed },
+    ], { t0: 0.3 });
+  }],
+  ['castle', 'Castling (0-0 and 0-0-0)', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: 'r3k2r/8/8/8/8/8/8/R3K2R', t0: 0.1 });
+    // White kingside castling
+    arrow(b, 'e1', 'g1', PAL.arrowGreen, 0.9);
+    movePiece(b, 'e1', 'g1', 1.4, 0.6);
+    movePiece(b, 'h1', 'f1', 1.4, 0.6);
+    // Black queenside castling
+    arrow(b, 'e8', 'c8', PAL.arrowBlue, 2.9);
+    movePiece(b, 'e8', 'c8', 3.4, 0.6);
+    movePiece(b, 'a8', 'd8', 3.4, 0.6);
+    notationBadge(p, '1. 0-0   1… 0-0-0', 720, 560, 3.0, PAL.arrowGreen);
+    sideCard(p, 'Castling', [
+      { text: '• Puts your king safely inside his castle!', t0: 0.4 },
+      { text: '• King moves 2 squares toward the rook', t0: 0.9, weight: 700 },
+      { text: '• Rook jumps over next to the king', t0: 1.4 },
+      { text: '• Kingside castling: 0-0 (rook moves 2)', t0: 2.1, color: PAL.arrowGreen, weight: 700 },
+      { text: '• Queenside castling: 0-0-0 (rook moves 3)', t0: 2.9, color: PAL.arrowBlue, weight: 700 },
+      { text: '• Counts as ONE single move!', t0: 3.9, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['q1', 'Quick check — Special rules', () => { panel(0); }, { ask: done => quiz(BAND, [
+    {
+      id: 'c3-q1',
+      prompt: ['What is the notation for kingside castling?'],
+      build: choice([['0-0'], ['0-0-0'], ['Kc1']], 0, 'Correct! 0-0 is kingside castling; 0-0-0 is queenside castling.'),
+    },
+    {
+      id: 'c3-q2',
+      prompt: ['Which pieces can make the very first move from the starting position?'],
+      build: choice([['All pieces'], ['Only the pawns'], ['The pawns and the knights']], 2, 'Right! Only knights can leap over the front row of pawns.'),
+    },
+  ], done) }],
+  ['test', 'Chapter 3 Test', () => { panel(0); }, { ask: done => quiz(SCREEN, [
+    {
+      id: 'c3-t1',
+      prompt: ['Which squares does a black pawn on c7 control?'],
+      build: choice([['c6 and c5'], ['b6 and d6'], ['b8 and d8']], 1, 'Yes! Pawns control the two squares diagonally in front of them.'),
+    },
+    {
+      id: 'c3-t2',
+      prompt: ['When a pawn promotes on the last rank, which piece can it NOT become?'],
+      build: choice([['Queen'], ['Knight'], ['King']], 2, 'Correct! A pawn may promote to a Q, R, B, or N — never a King.'),
+    },
+    {
+      id: 'c3-t3',
+      prompt: ['Which piece is allowed to leap over other pieces?'],
+      build: choice([['The Rook'], ['The Knight'], ['The Bishop']], 1, 'Right! Only the knight can jump over other pieces.'),
+    },
+  ], done, 'Chapter 3 Test') }],
+  ['finish', 'Finished Chapter 3', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

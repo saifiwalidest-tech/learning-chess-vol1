@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. The Life of a Chess King</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chess.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: 'The Life of a Chess King', minutes: 9, next: '../ch05/', language: 'en' };
+const { board, highlight, markX, arrow, movePiece, sideCard, notationBadge, PAL } = CHESS;
+
+const BEATS = [
+  ['intro', 'The Life of a Chess King', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, 'Unit 2 · Chapter 4', { x: 800, y: 300, size: 28, fill: COL.dim, anchor: 'middle', weight: 600 });
+    T(g, 'The Life of a Chess King', { x: 800, y: 410, size: 80, weight: 700, anchor: 'middle' });
+    T(g, 'Check (+) · 3 Ways to Escape · Checkmate (#)', { x: 800, y: 510, size: 32, fill: PAL.arrowRed, anchor: 'middle', weight: 600 });
+    tw(g, { o: 1, y: 0 }, 0.2, 0.9, out);
+    tw(g, { o: 0, y: -20 }, D - 0.8, 0.7);
+  }],
+  ['check', 'Giving Check (+)', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '4k3/8/8/8/8/8/8/4R3', t0: 0.1 });
+    arrow(b, 'e1', 'e7', PAL.arrowRed, 0.9);
+    movePiece(b, 'e1', 'e7', 1.4, 0.7);
+    highlight(b, 'e8', PAL.hiRed, 2.2, 0.58);
+    arrow(b, 'e7', 'e8', PAL.arrowRed, 2.3);
+    notationBadge(p, '1. Re1–e7+', 720, 560, 2.1, PAL.arrowRed);
+    sideCard(p, 'Check (+)', [
+      { text: '• Goal of chess: trap the opponent’s king', t0: 0.4, weight: 700 },
+      { text: '• Attacking the king is called giving check', t0: 0.9 },
+      { text: '• Written with a plus sign: (+)', t0: 1.5, color: PAL.arrowRed, weight: 700 },
+      { text: '• Your king may NEVER stay in check!', t0: 2.3, weight: 700 },
+      { text: '• A pawn can give check too (e.g. g3–g4+)', t0: 3.1 },
+    ], { t0: 0.3 });
+  }],
+  ['escape1', 'Way 1: Move the King', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/8/7k/7P/6P1/4B1K1', t0: 0.1 });
+    highlight(b, 'h4', PAL.hiRed, 0.6, 0.5);
+    arrow(b, 'e1', 'h4', PAL.arrowRed, 0.8);
+    highlight(b, 'g5', PAL.hiRed, 1.4, 0.45); markX(b, 'g5', '#fffdf8', 1.6);
+    highlight(b, 'g4', PAL.hiRed, 1.7, 0.45); markX(b, 'g4', '#fffdf8', 1.9);
+    highlight(b, 'g3', PAL.hiRed, 2.0, 0.45); markX(b, 'g3', '#fffdf8', 2.2);
+    highlight(b, 'h3', PAL.hiRed, 2.3, 0.45); markX(b, 'h3', '#fffdf8', 2.5);
+    arrow(b, 'h4', 'h5', PAL.arrowGreen, 3.0);
+    movePiece(b, 'h4', 'h5', 3.5, 0.65);
+    notationBadge(p, '1… Kh4–h5', 720, 560, 3.4, PAL.arrowGreen);
+    sideCard(p, 'Escape #1: Move to Safety', [
+      { text: '• Move the king to a safe square', t0: 0.4, weight: 700 },
+      { text: '• Safe = not controlled by any enemy piece', t0: 1.0 },
+      { text: '• g5, g4, g3, and protected h3 are forbidden!', t0: 1.8, color: PAL.arrowRed },
+      { text: '• Only escape: 1… Kh4–h5', t0: 3.0, color: PAL.arrowGreen, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['escape2', 'Way 2: Capture the Attacker', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '5R1k/6bp/8/8/8/8/8/6K1', t0: 0.1 });
+    highlight(b, 'h8', PAL.hiRed, 0.5, 0.5);
+    arrow(b, 'f8', 'h8', PAL.arrowRed, 0.8);
+    arrow(b, 'g7', 'f8', PAL.arrowGreen, 1.8);
+    movePiece(b, 'g7', 'f8', 2.4, 0.65);
+    notationBadge(p, '1… Bg7xf8', 720, 560, 2.3, PAL.arrowGreen);
+    sideCard(p, 'Escape #2: Capture', [
+      { text: '• If the king cannot run away…', t0: 0.4 },
+      { text: '• Capture the piece giving check!', t0: 1.0, weight: 700, color: PAL.arrowGreen },
+      { text: '• Black’s bishop takes the rook: Bg7xf8', t0: 1.9, weight: 700 },
+      { text: '• Check is immediately eliminated!', t0: 2.8 },
+    ], { t0: 0.3 });
+  }],
+  ['escape3', 'Way 3: Block (Interpose)', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '5R1k/4n1pp/8/8/8/8/8/6K1', t0: 0.1 });
+    highlight(b, 'h8', PAL.hiRed, 0.5, 0.5);
+    arrow(b, 'f8', 'h8', PAL.arrowRed, 0.8);
+    highlight(b, 'g8', PAL.hiGold, 1.5, 0.65);
+    arrow(b, 'e7', 'g8', PAL.arrowBlue, 1.9);
+    movePiece(b, 'e7', 'g8', 2.5, 0.65);
+    notationBadge(p, '1… Ne7–g8', 720, 560, 2.4, PAL.arrowBlue);
+    sideCard(p, 'Escape #3: Interpose (Block)', [
+      { text: '• Place a piece between king and attacker', t0: 0.4, weight: 700 },
+      { text: '• Black blocks on g8: 1… Ne7–g8', t0: 1.9, color: PAL.arrowBlue, weight: 700 },
+      { text: '• Works ONLY against Queen, Rook, or Bishop', t0: 2.8, color: PAL.frameDark, weight: 700 },
+      { text: '• Cannot block a Knight check (it jumps!)', t0: 3.5, color: PAL.arrowRed },
+      { text: '• Cannot block a Pawn check (no gap!)', t0: 4.1, color: PAL.arrowRed },
+    ], { t0: 0.3 });
+  }],
+  ['mate', 'Checkmate!', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '5R1k/6pp/8/8/8/8/8/6K1', t0: 0.1 });
+    highlight(b, 'h8', PAL.hiRed, 0.6, 0.65);
+    highlight(b, 'g8', PAL.hiRed, 1.2, 0.45); markX(b, 'g8', '#fffdf8', 1.4);
+    highlight(b, 'g7', PAL.hiRed, 1.6, 0.45); markX(b, 'g7', '#fffdf8', 1.8);
+    highlight(b, 'h7', PAL.hiRed, 2.0, 0.45); markX(b, 'h7', '#fffdf8', 2.2);
+    notationBadge(p, 'Rf1xf8#  Checkmate!', 720, 560, 2.4, PAL.arrowRed);
+    sideCard(p, 'Checkmate (#)', [
+      { text: 'All three escapes fail:', t0: 0.4, weight: 700 },
+      { text: '✗ Cannot move the king to a safe square', t0: 1.1, color: PAL.arrowRed },
+      { text: '✗ Cannot capture the attacking rook', t0: 1.7, color: PAL.arrowRed },
+      { text: '✗ Cannot block/interpose on g8', t0: 2.3, color: PAL.arrowRed },
+      { text: '→ The game is over! White wins!', t0: 3.0, color: PAL.arrowGreen, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['test', 'Chapter 4 Test', () => { panel(0); }, { ask: done => quiz(SCREEN, [
+    {
+      id: 'c4-t1',
+      prompt: ['What are the three legal ways to get out of check?'],
+      build: choice([
+        ['Move the king, capture the attacker, or block (interpose)'],
+        ['Castle, promote a pawn, or skip your turn'],
+        ['Trade queens, resign, or move a pawn forward'],
+      ], 0, 'Correct! Move, Capture, or Block are the three defenses against check.'),
+    },
+    {
+      id: 'c4-t2',
+      prompt: ['Why can you NOT block a check given by a knight?'],
+      build: choice([
+        ['Knights are worth more than pawns'],
+        ['Knights leap over pieces, leaving no path to block'],
+        ['Knights only check from the corner'],
+      ], 1, 'Right! Because knights jump, the only ways out are to move the king or capture the knight.'),
+    },
+    {
+      id: 'c4-t3',
+      prompt: ['Which symbol marks a check in chess notation?'],
+      build: choice([['x'], ['+'], ['0-0']], 1, 'Yes! (+) marks check, and (#) marks checkmate.'),
+    },
+  ], done, 'Chapter 4 Test') }],
+  ['finish', 'Finished Chapter 4', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

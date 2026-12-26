@@ -1,0 +1,32 @@
+/* Learning Chess — Lessons for Beginners (Vol. 1)
+   Warm cream parchment & walnut-gold palette inspired by the book cover. */
+:root {
+  --page: #efe9dc;
+  --board: #fbfaf4;
+  --panel: #fffdf8;
+  --edge: #d8ccb4;
+  --chalk: #23201b;
+  --dim: #665e50;
+  --faint: #b8ae99;
+  --task: #b8842b;
+  --quiz: #356f4d;
+  --good: #2f7d47;
+  --bad: #c44432;
+  --on-fill: #fffdf8;
+  --vignette: rgba(110, 88, 52, .06);
+  --rule: #e8e0cf;
+  --track: #e4dcc8;
+  --track-ask: #cce0d1;
+  --bar-edge: #e2d8c3;
+  --hover: #f0eadc;
+  --veil: #efe9dc;
+  --caption-chars: 64;
+  color-scheme: light;
+}
+:root .card.band {
+  box-shadow: 0 12px 36px rgba(45, 34, 18, .16);
+}
+:root .caption {
+  font-weight: 500;
+  letter-spacing: .01em;
+}

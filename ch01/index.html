@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. The Chessboard and the Pieces</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chess.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: 'The Chessboard and the Pieces', minutes: 6, next: '../ch02/', language: 'en' };
+const { board, highlight, markX, rank, file, diag, sideCard, addPiece, PAL, START_FEN } = CHESS;
+
+const BEATS = [
+  ['intro', 'The Chessboard and the Pieces', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, 'Unit 1 · Chapter 1', { x: 800, y: 290, size: 28, fill: COL.dim, anchor: 'middle', weight: 600 });
+    T(g, 'The Chessboard', { x: 800, y: 390, size: 84, weight: 700, anchor: 'middle' });
+    T(g, 'and the Pieces', { x: 800, y: 485, size: 84, weight: 700, anchor: 'middle', fill: PAL.frameDark });
+    T(g, 'Remember: "White on the right!"', { x: 800, y: 580, size: 34, fill: PAL.arrowGreen, anchor: 'middle', weight: 600 });
+    tw(g, { o: 1, y: 0 }, 0.2, 0.9, out);
+    tw(g, { o: 0, y: -20 }, D - 0.8, 0.7);
+  }],
+  ['grid', 'The 64 Squares', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, t0: 0.1 });
+    highlight(b, 'h1', PAL.hiGold, 1.0, 0.78);
+    highlight(b, 'd4', PAL.hiGreen, 2.0, 0.65);
+    sideCard(p, '64 Squares', [
+      { text: '• 8 numbers on the left (1–8)', t0: 0.5 },
+      { text: '• 8 letters below (a–h)', t0: 1.0 },
+      { text: '• 8 × 8 = 64 small squares total', t0: 1.5, color: PAL.frameDark, weight: 700 },
+      { text: '• 32 light squares + 32 dark squares', t0: 2.0 },
+      { text: '• Bottom-right corner (h1) must be LIGHT:', t0: 2.6, color: PAL.arrowGreen, weight: 700 },
+      { text: '  "White on the right!"', t0: 3.1, color: PAL.arrowGreen, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['lines', 'Ranks, Files & Diagonals', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, t0: 0.1 });
+    rank(b, 6, PAL.hiGold, 0.6);
+    file(b, 'd', PAL.hiBlue, 2.2);
+    diag(b, ['a1','b2','c3','d4','e5','f6','g7','h8'], PAL.hiGreen, 3.8);
+    sideCard(p, 'Three Key Words', [
+      { text: '• Rank — horizontal row (8 ranks, 1–8)', t0: 0.5, color: PAL.arrowGold, weight: 700 },
+      { text: '• File — vertical column (8 files, a–h)', t0: 2.1, color: PAL.arrowBlue, weight: 700 },
+      { text: '• Diagonal — slanted line of same color', t0: 3.7, color: PAL.arrowGreen, weight: 700 },
+      { text: '• 26 diagonals altogether on the board', t0: 4.4 },
+      { text: '• 2 long diagonals (a1–h8 and a8–h1),', t0: 5.0 },
+      { text: '  each with 8 squares!', t0: 5.4, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['coords', 'Naming Squares', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, t0: 0.1 });
+    file(b, 'd', PAL.hiBlue, 0.6);
+    rank(b, 5, PAL.hiGold, 1.3);
+    highlight(b, 'd5', PAL.hiRed, 2.0, 0.72);
+    markX(b, 'd5', '#fffdf8', 2.2);
+    highlight(b, 'g3', PAL.hiGreen, 3.2, 0.72);
+    markX(b, 'g3', '#fffdf8', 3.4);
+    highlight(b, 'h6', PAL.hiPurple, 4.4, 0.68);
+    highlight(b, 'b4', PAL.hiPurple, 4.9, 0.68);
+    sideCard(p, 'Square Coordinates', [
+      { text: 'Every square has a unique name:', t0: 0.4 },
+      { text: 'File letter first + Rank number second', t0: 0.9, weight: 700, color: PAL.frameDark },
+      { text: '• d-file + 5th rank = d5', t0: 2.0, color: PAL.arrowRed, weight: 700 },
+      { text: '• g-file + 3rd rank = g3', t0: 3.2, color: PAL.arrowGreen, weight: 700 },
+      { text: '• Practice: find h6 and b4!', t0: 4.4, color: PAL.hiPurple, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['q1', 'Quick check — Board basics', () => { panel(0); }, { ask: done => quiz(BAND, [
+    {
+      id: 'c1-q1',
+      prompt: ['How many squares are on a chessboard, and how many long diagonals exist?'],
+      build: choice([
+        ['64 squares and 2 long diagonals'],
+        ['32 squares and 8 long diagonals'],
+        ['64 squares and 26 long diagonals'],
+      ], 0, 'Correct! An 8×8 board has 64 squares, 26 diagonals total, and 2 long diagonals (a1–h8 and a8–h1).'),
+    },
+    {
+      id: 'c1-q2',
+      prompt: ['What color must the bottom-right corner square (h1) be when setting up the board?'],
+      build: choice([
+        ['Dark square'],
+        ['Light square ("white on the right")'],
+        ['Either color works'],
+      ], 1, 'Yes! Always remember "white on the right" — the bottom-right square is a light square.'),
+    },
+  ], done) }],
+  ['pieces', 'Meet the Six Pieces', () => {
+    const p = panel(0);
+    const items = [
+      ['K', 'k', 'King', '1 each · Head of the army', 0.4],
+      ['Q', 'q', 'Queen', '1 each · Most powerful piece', 1.1],
+      ['R', 'r', 'Rook', '2 each · Corner pieces (4 total)', 1.8],
+      ['B', 'b', 'Bishop', '2 each · One light, one dark square', 2.5],
+      ['N', 'n', 'Knight', '2 each · Next to the bishops', 3.2],
+      ['P', 'p', 'Pawn', '8 each · Front line of foot soldiers', 3.9],
+    ];
+    T(p, 'The Two Armies (16 pieces each)', { x: 800, y: 155, size: 46, weight: 700, anchor: 'middle' });
+    items.forEach(([wp, bp, name, desc, t0], i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const x = 140 + col * 690;
+      const y = 230 + row * 185;
+      const g = G(p, { o: 0, y: 14 });
+      mk('rect', { x, y, width: 630, height: 145, rx: 16, fill: '#fffdf8', stroke: '#d8ccb4', 'stroke-width': 2.5 }, g);
+      const gw = T(g, CHESS.GLYPH[wp], { x: x + 68, y: y + 96, size: 78, anchor: 'middle', fill: '#fffdf8', stroke: '#2a241b', 'stroke-width': 2.5, 'paint-order': 'stroke fill' });
+      T(g, '♚♛♜♝♞♟'['KQRBNP'.indexOf(wp)], { x: x + 146, y: y + 96, size: 78, anchor: 'middle', fill: '#1e1b17' });
+      gw.textContent = '♚♛♜♝♞♟'['KQRBNP'.indexOf(wp)];
+      T(g, name, { x: x + 220, y: y + 66, size: 36, weight: 700 });
+      T(g, desc, { x: x + 220, y: y + 108, size: 24, fill: COL.dim });
+      tw(g, { o: 1, y: 0 }, t0, 0.45, out);
+    });
+  }],
+  ['setup', 'The Starting Position', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, t0: 0.1 });
+    // Build white army piece by piece
+    addPiece(b, 'e1', 'K', 0.6);
+    addPiece(b, 'd1', 'Q', 1.1);
+    addPiece(b, 'c1', 'B', 1.6); addPiece(b, 'f1', 'B', 1.8);
+    addPiece(b, 'b1', 'N', 2.2); addPiece(b, 'g1', 'N', 2.4);
+    addPiece(b, 'a1', 'R', 2.8); addPiece(b, 'h1', 'R', 3.0);
+    CHESS.FILES.split('').forEach((f, i) => addPiece(b, f + '2', 'P', 3.3 + i * 0.08));
+    // Build black army
+    addPiece(b, 'e8', 'k', 4.3);
+    addPiece(b, 'd8', 'q', 4.6);
+    addPiece(b, 'c8', 'b', 4.9); addPiece(b, 'f8', 'b', 5.0);
+    addPiece(b, 'b8', 'n', 5.3); addPiece(b, 'g8', 'n', 5.4);
+    addPiece(b, 'a8', 'r', 5.7); addPiece(b, 'h8', 'r', 5.8);
+    CHESS.FILES.split('').forEach((f, i) => addPiece(b, f + '7', 'p', 6.0 + i * 0.08));
+    sideCard(p, 'Setting Up the Board', [
+      { text: '1. White King on e1, Black King on e8', t0: 0.6 },
+      { text: '2. Queens on d1 & d8 (own color!)', t0: 1.1, color: PAL.frameDark, weight: 700 },
+      { text: '3. Bishops next to King & Queen (c, f)', t0: 1.6 },
+      { text: '4. Knights next to Bishops (b, g)', t0: 2.2 },
+      { text: '5. Rooks in the corners (a, h)', t0: 2.8 },
+      { text: '6. Eight pawns on ranks 2 & 7', t0: 3.3 },
+      { text: 'Total: 16 pieces per side (32 on board)', t0: 6.4, color: PAL.arrowGreen, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['wrap', 'Chapter 1 Summary', () => {
+    const p = panel(0);
+    [
+      'A chessboard has 64 squares: 8 ranks (1–8), 8 files (a–h), and 26 diagonals.',
+      'Always orient the board with "white on the right" (h1 is a light square).',
+      'Every square is named by its file letter then its rank number (e.g. d5, g3).',
+      'Each army starts with 16 pieces: 1 K, 1 Q, 2 R, 2 B, 2 N, and 8 pawns.',
+    ].forEach((str, i) => {
+      const g = G(p, { x: -16, y: 220 + i * 125, o: 0 });
+      mk('circle', { cx: 190, cy: -10, r: 26, fill: PAL.frame }, g);
+      T(g, String(i + 1), { x: 190, y: 1, size: 28, fill: '#fffdf8', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 248, size: 30, weight: 600 });
+      tw(g, { o: 1, x: 0 }, 0.3 + i * 0.55, 0.5, out);
+    });
+  }],
+  ['test', 'Chapter 1 Test', () => { panel(0); }, { ask: done => quiz(SCREEN, [
+    {
+      id: 'c1-t1',
+      prompt: ['In the starting position, which file do both kings stand on?'],
+      build: choice([['The d-file'], ['The e-file'], ['The h-file']], 1, 'Right! White king starts on e1 and Black king starts on e8.'),
+    },
+    {
+      id: 'c1-t2',
+      prompt: ['How many pieces are there altogether in YOUR army at the start of a game?'],
+      build: choice([['16'], ['24'], ['32']], 0, 'Correct! Each player has 16 pieces; there are 32 pieces on the board in total.'),
+    },
+    {
+      id: 'c1-t3',
+      prompt: ['A horizontal row of squares across the chessboard is called a…'],
+      build: choice([['File'], ['Diagonal'], ['Rank']], 2, 'Yes! Ranks run horizontally (1–8); files run vertically (a–h).'),
+    },
+    {
+      id: 'c1-t4',
+      prompt: ['What is true about a player’s two bishops in the starting position?'],
+      build: choice([
+        ['Both run on light squares'],
+        ['One runs on light squares, the other on dark squares'],
+        ['They stand in the corner squares'],
+      ], 1, 'Correct! One bishop starts on a light square and the other on a dark square.'),
+    },
+  ], done, 'Chapter 1 Test') }],
+  ['finish', 'Finished Chapter 1', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

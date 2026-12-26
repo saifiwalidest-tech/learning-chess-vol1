@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Chess — Lessons for Beginners (Vol. 1)</title>
+<meta name="description" content="Interactive animated web book based on LearningChess Lessons for Beginners — Workbook for Students Vol. 1 by GM Jozsef Pinter, edited by Shamin de Moraes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23729269'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='44' fill='%23fffdf8'%3E♞%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+<style>
+:root {
+  --page: #ebe4d5;
+  --board: #fbfaf4;
+  --panel: #fffdf8;
+  --edge: #d8ccb4;
+  --chalk: #23201b;
+  --dim: #665e50;
+  --faint: #a39a87;
+  --task: #b8842b;
+  --quiz: #356f4d;
+  --good: #2f7d47;
+  --top-bg: rgba(251, 250, 244, .92);
+  --top-line: #dcd2bc;
+  --lift: rgba(70, 54, 28, .16);
+  color-scheme: light;
+}
+body::before {
+  background: radial-gradient(circle at 20% 10%, rgba(184, 154, 100, .12), transparent 55%),
+              radial-gradient(circle at 80% 90%, rgba(114, 146, 105, .10), transparent 50%);
+}
+.credit-note {
+  max-width: 780px;
+  margin: 28px auto 8px;
+  padding: 14px 18px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+}
+.credit-note a { color: var(--quiz); text-decoration: none; font-weight: 600; }
+.credit-note a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:6%;top:13%;--d:1.6">♔ White on the right</span>
+    <span style="right:7%;top:16%;--d:1.9">1. e2–e4 e7–e5</span>
+    <span style="left:5%;bottom:18%;--d:2.2">0-0 &amp; 0-0-0</span>
+    <span style="right:6%;bottom:14%;--d:2.5">2… Qh4#</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>Learning Chess</h1>
+  <p class="kicker">Lessons for Beginners · Workbook for Students Vol. 1</p>
+  <p class="lede">An interactive animated web book covering the first six beginner lessons by GM Jozsef Pinter (LearningChess), edited by Shamin de Moraes — with animated boards, quizzes, and end-of-chapter tests.</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">Open the book<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="Back to the cover" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>Learning Chess · Vol. 1</strong></a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <div class="credit-note">
+    <strong>Source &amp; Attribution:</strong> Based on <em>LearningChess — Lessons for Beginners, Workbook for Students Vol. 1</em> (Head coach: <strong>GM Jozsef Pinter</strong>; Editor: <strong>Shamin de Moraes</strong>; Copyright © LearningChess, 2013–2023). For <strong>non-commercial educational use only</strong>. Original PDF: <a href="https://learningchess.net/downloads/LearningChess_Lessons_for_Beginners_-_Workbook_for_Students_Vol_1.pdf" target="_blank" rel="noopener">learningchess.net</a>. Powered by the <a href="https://github.com/DozenTwelve/Papermorph" target="_blank" rel="noopener">Papermorph</a> engine.
+  </div>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['Fundamentals', [
+      ['The Chessboard and the Pieces', 6],
+      ['How the Pieces Move', 8],
+    ]],
+    ['Rules & Tactics', [
+      ['Special Moves', 10],
+      ['The Life of a Chess King', 9],
+    ]],
+    ['Checkmate', [
+      ['Mate in One Move', 8],
+      ['Mate by a Queen', 10],
+    ]],
+  ],
+  hues: ['#b8842b', '#4e7c59', '#5a789c'],
+});
+</script>
+</body>
+</html>

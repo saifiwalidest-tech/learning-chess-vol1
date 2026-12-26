@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Mate by a Queen</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/chess.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 6, title: 'Mate by a Queen', minutes: 10, language: 'en' };
+const { board, highlight, markX, arrow, movePiece, sideCard, notationBadge, PAL } = CHESS;
+
+const BEATS = [
+  ['intro', 'Mate by a Queen', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, 'Unit 3 · Chapter 6', { x: 800, y: 300, size: 28, fill: COL.dim, anchor: 'middle', weight: 600 });
+    T(g, 'Mate by a Queen', { x: 800, y: 410, size: 84, weight: 700, anchor: 'middle' });
+    T(g, 'The Kiss of Death · Opposition · The Cage Method', { x: 800, y: 510, size: 30, fill: PAL.arrowGreen, anchor: 'middle', weight: 600 });
+    tw(g, { o: 1, y: 0 }, 0.2, 0.9, out);
+    tw(g, { o: 0, y: -20 }, D - 0.8, 0.7);
+  }],
+  ['kiss', 'Pattern 1: The "Kiss of Death"', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/8/kQ6/2K5/8/8', t0: 0.1 });
+    highlight(b, 'a4', PAL.hiRed, 0.6, 0.65);
+    arrow(b, 'c3', 'b4', PAL.arrowBlue, 1.4);
+    highlight(b, 'b4', PAL.hiGold, 1.8, 0.5);
+    notationBadge(p, 'Protected Queen = Mate!', 720, 560, 2.0, PAL.arrowGreen);
+    sideCard(p, 'The Kiss of Death', [
+      { text: '• Queen stands right next to the enemy king', t0: 0.4, weight: 700 },
+      { text: '• Enemy king MUST be on the edge of the board', t0: 1.0 },
+      { text: '• White king PROTECTS the queen!', t0: 1.5, color: PAL.arrowBlue, weight: 700 },
+      { text: '• If unprotected, Black takes the queen → Draw!', t0: 2.3, color: PAL.arrowRed },
+    ], { t0: 0.3 });
+  }],
+  ['opposition', 'Pattern 2: Opposition & Edge Mate', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '1Q6/8/8/8/k7/2K5/8/8', t0: 0.1 });
+    highlight(b, 'c4', PAL.hiGreen, 0.7, 0.5);
+    arrow(b, 'b8', 'a8', PAL.arrowRed, 1.3);
+    movePiece(b, 'b8', 'a8', 1.8, 0.7);
+    arrow(b, 'c3', 'c4', PAL.arrowGreen, 2.6);
+    highlight(b, 'a4', PAL.hiRed, 2.8, 0.6);
+    notationBadge(p, '1. Qb8–a8#', 720, 560, 2.0, PAL.arrowRed);
+    sideCard(p, 'Kings in Opposition', [
+      { text: '• Two kings face each other with 1 square between', t0: 0.4, weight: 700 },
+      { text: '• White king takes away b3, b4, b5 from Black', t0: 1.2 },
+      { text: '• 1. Qb8–a8# mates along the a-file!', t0: 1.9, color: PAL.arrowRed, weight: 700 },
+      { text: '• Remember: force king to ANY edge first!', t0: 2.8, color: PAL.arrowGreen },
+    ], { t0: 0.3 });
+  }],
+  ['cage', 'The Cage Method (Step by Step)', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '8/8/8/5Q2/2k5/8/3K4/8', t0: 0.1 });
+    arrow(b, 'f5', 'e5', PAL.arrowGreen, 0.8);
+    movePiece(b, 'f5', 'e5', 1.3, 0.6);
+    highlight(b, 'd4', PAL.hiBlue, 1.9, 0.4);
+    highlight(b, 'd5', PAL.hiBlue, 2.1, 0.4);
+    highlight(b, 'c5', PAL.hiBlue, 2.3, 0.4);
+    arrow(b, 'c4', 'b4', PAL.arrowRed, 2.9);
+    movePiece(b, 'c4', 'b4', 3.4, 0.6);
+    arrow(b, 'e5', 'd5', PAL.arrowGreen, 4.3);
+    movePiece(b, 'e5', 'd5', 4.8, 0.6);
+    notationBadge(p, '1. Qf5–e5  Kb4  2. Qe5–d5!', 720, 560, 4.5, PAL.arrowGreen);
+    sideCard(p, 'Shrink the Cage!', [
+      { text: '• Do NOT give random checks!', t0: 0.4, color: PAL.arrowRed, weight: 700 },
+      { text: '• Keep the queen a knight’s jump from the king', t0: 1.0, weight: 700 },
+      { text: '• Step 1: Shrink the box → 1. Qf5–e5', t0: 1.7, color: PAL.arrowGreen },
+      { text: '• Step 2: Black moves toward edge → 1… Kb4', t0: 2.9 },
+      { text: '• Step 3: Follow tight → 2. Qe5–d5!', t0: 4.3, color: PAL.arrowGreen, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['trap', 'Watch Out for Stalemate!', () => {
+    const p = panel(0);
+    const b = board(p, { x: 85, y: 155, size: 570, fen: '7k/4Q3/8/8/8/8/8/4K3', t0: 0.1 });
+    arrow(b, 'e7', 'f7', PAL.arrowRed, 0.9);
+    movePiece(b, 'e7', 'f7', 1.4, 0.65);
+    highlight(b, 'h8', PAL.hiGold, 2.2, 0.6);
+    highlight(b, 'g8', PAL.hiRed, 2.5, 0.45); markX(b, 'g8', '#fffdf8', 2.7);
+    highlight(b, 'g7', PAL.hiRed, 2.8, 0.45); markX(b, 'g7', '#fffdf8', 3.0);
+    highlight(b, 'h7', PAL.hiRed, 3.1, 0.45); markX(b, 'h7', '#fffdf8', 3.3);
+    notationBadge(p, '7. Qe7–f7??  STALEMATE!', 720, 560, 2.4, PAL.arrowRed);
+    sideCard(p, 'The #1 Beginner Mistake', [
+      { text: '• Once Black is trapped on the edge (g8/h8)…', t0: 0.4, weight: 700 },
+      { text: '• STOP shrinking the cage!', t0: 1.0, color: PAL.arrowRed, weight: 700 },
+      { text: '• Leaving Black with 0 legal moves = DRAW!', t0: 2.2, color: PAL.arrowRed },
+      { text: '• Instead: march YOUR king closer to mate!', t0: 3.4, color: PAL.arrowGreen, weight: 700 },
+    ], { t0: 0.3 });
+  }],
+  ['test', 'Chapter 6 Test', () => { panel(0); }, { ask: done => quiz(SCREEN, [
+    {
+      id: 'c6-t1',
+      prompt: ['What is the best method to force checkmate with a queen and king?'],
+      build: choice([
+        ['Give check on every single move'],
+        ['Trap the enemy king in a shrinking cage and force it to any edge'],
+        ['Keep your king in the corner'],
+      ], 1, 'Correct! Shrink the cage patiently until the king reaches the edge, then bring your own king.'),
+    },
+    {
+      id: 'c6-t2',
+      prompt: ['In the "Kiss of Death" mate, why must the white king stand next to the queen?'],
+      build: choice([
+        ['To protect the queen from being captured'],
+        ['To block a pawn'],
+        ['To take a picture of the black king'],
+      ], 0, 'Yes! Without the king’s protection, the enemy king simply captures the queen and draws.'),
+    },
+    {
+      id: 'c6-t3',
+      prompt: ['When the enemy king is stuck on the h8/g8 edge with your queen on e7, what should you move next?'],
+      build: choice([
+        ['Queen to f7 (stalemate!)'],
+        ['Bring your own king closer toward g6/f7'],
+        ['Move the queen back to e1'],
+      ], 1, 'Bravo! Never stalemate on the edge — bring your king closer to deliver checkmate!'),
+    },
+  ], done, 'Chapter 6 Test') }],
+  ['finish', 'Course Complete!', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>
